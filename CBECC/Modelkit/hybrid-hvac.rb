@@ -144,6 +144,11 @@ CSV.foreach(csv_path, :headers => true, :header_converters => :downcase, :conver
       puts "Warning: Skipping column with missing header label"
     elsif (header.strip.empty?)
       puts "Warning: Skipping column with blank header label"
+    elsif (value.to_s.strip.empty?)
+      # Skip empty values so template defaults apply. A quoted-empty CSV cell ("")
+      # arrives as an empty string, not nil, and would otherwise override the
+      # default and write a blank field (a blank Availability Schedule Name
+      # makes the unit always-on in EnergyPlus).
     else
       pxv_text << ":#{header.strip} => #{value.inspect},\n"
     end

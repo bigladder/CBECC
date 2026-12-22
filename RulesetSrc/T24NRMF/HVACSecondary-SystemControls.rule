@@ -651,7 +651,7 @@ ENDRULE
 // revert prior mod (JP 8/18/25) by removing ZnSys:FanCtrl = "Cycling" condition in following rule - SAC 02/05/26 (dev #701)
 RULE ZnSys:AvailSchRef
   ANNUAL
-    if( IsExhSys = 0 .AND. NightCycleFanCtrl != "StaysOff" )
+    if( IsExhSys = 0 .AND. NightCycleFanCtrl != "StaysOff" .AND. Type != "EvaporativeCooler" )
     then  RuleLibrary( Schedule, "AllOnHVACAvail" )
     else  UNCHANGED
     endif
